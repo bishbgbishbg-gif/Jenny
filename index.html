@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jenny ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Arial',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e8,#fff0f7,#ffeaf3);
+}
+
+body::before{
+content:"💖 💕 🌸 💗 ✨";
+position:absolute;
+font-size:30px;
+width:100%;
+height:100%;
+display:flex;
+justify-content:space-around;
+align-items:center;
+animation:float 8s linear infinite;
+opacity:.25;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-120vh);}
+}
+
+.card{
+width:90%;
+max-width:420px;
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(255,105,180,.25);
+text-align:center;
+position:relative;
+}
+
+h1{
+color:#ff4f93;
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+color:#666;
+margin-bottom:25px;
+min-height:60px;
+}
+
+.buttons{
+position:relative;
+height:80px;
+}
+
+button{
+position:absolute;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+.yes{
+left:20%;
+background:#ff5d9e;
+color:white;
+}
+
+.no{
+right:20%;
+background:#ddd;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#heart{
+font-size:90px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+50%{
+transform:scale(1.2);
+}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="card">
+
+<div id="page1">
+
+<h1>🥺 I'm Sorry, Jenny...</h1>
+
+<p id="typing"></p>
+
+<div class="buttons">
+<button class="yes" onclick="next(2)">Forgive him 💗</button>
+<button class="no" id="n1">No</button>
+</div>
+
+</div>
+
+<div id="page2" style="display:none">
+
+<h1>😊 Thank you...</h1>
+
+<p>Can I ask one more thing?<br><br>Do you still love me?</p>
+
+<div class="buttons">
+<button class="yes" onclick="next(3)">Yes ❤️</button>
+<button class="no" id="n2">No</button>
+</div>
+
+</div>
+
+<div id="page3" style="display:none">
+
+<h1>🌸 One Last Question</h1>
+
+<p>Let's hang out again soon?</p>
+
+<div class="buttons">
+<button class="yes" id="bigYes">YES!! 💕</button>
+<button class="no" id="n3">No</button>
+</div>
+
+</div>
+
+<div id="final" style="display:none">
+
+<div id="heart">❤️</div>
+
+<h1>YAYYY!! 🥹</h1>
+
+<p>
+Thank you for giving me another chance.<br><br>
+I promise I'll try my best to make you smile again.<br><br>
+You're really special to me, Jenny. 🌸💖
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const text="I know I hurt you, and I'm truly sorry. You mean a lot to me. Will you forgive him? 🥺";
+
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+
+type();
+
+function next(x){
+page1.style.display="none";
+page2.style.display="none";
+page3.style.display="none";
+document.getElementById("page"+x).style.display="block";
+}
+
+function run(btn){
+
+btn.style.position="fixed";
+
+btn.style.left=Math.random()*(window.innerWidth-120)+"px";
+
+btn.style.top=Math.random()*(window.innerHeight-60)+"px";
+
+}
+
+["n1","n2","n3"].forEach(id=>{
+let b=document.getElementById(id);
+b.onmouseover=()=>run(b);
+b.onclick=()=>run(b);
+});
+
+let scale=1;
+
+bigYes.onmouseover=()=>{
+scale+=0.15;
+bigYes.style.transform=`scale(${scale})`;
+}
+
+bigYes.onclick=()=>{
+
+page3.style.display="none";
+
+final.style.display="block";
+
+confetti();
+
+}
+
+const canvas=document.getElementById("canvas");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+function confetti(){
+
+let pieces=[];
+
+for(let i=0;i<180;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+
+y:-20,
+
+r:Math.random()*8+4,
+
+dy:Math.random()*5+2
+
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fillStyle=`hsl(${Math.random()*360},100%,70%)`;
+
+ctx.fill();
+
+p.y+=p.dy;
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+}
+
+</script>
+
+</body>
+</html>
